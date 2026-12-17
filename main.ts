@@ -9,7 +9,8 @@ const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const CARD = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
 
 // Order matters: a key inside an email-like string is masked
-// as a key first, exactly as the brief sequences it.
+// as a key first, exactly as the brief sequences it, and the
+// card pattern runs last over what remains.
 export function redact(text) {
   return text
     .replace(KEY, "[KEY]")
